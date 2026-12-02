@@ -59,27 +59,3 @@ PianoTiles_NhomXX_v2026/
 └── README.md
 ```
 
-## Đáp ứng Checklist (tóm tắt — bảng đầy đủ trong [docs/Checklist_AB.md](docs/Checklist_AB.md))
-
-- **Luật chơi & Game Loop (A1.1):** `GameLoop` (Input → Fixed Update(dt) → View vẽ), luật tập trung ở `RuleEngine`.
-- **Màn chơi & UC (A1.2):** 5 màn (3 Classic, 1 Arcade, 1 Zen) đọc từ JSON; 6 Use Case ↔ Scene.
-- **Thực thể (A1.3):** ≥ 8 lớp thực thể/nghiệp vụ, có Enum, bất biến được bảo vệ.
-- **Thuật toán (A1.4):** TT1 chấm lượt chạm O(1), TT2 phát hiện lỡ, TT3 sinh ô, TT4 đường cong tốc độ.
-- **UML & Pattern:** State, Observer (event `On...`), Strategy, Factory Method + Object Pool, Command.
-- **OOP/SOLID:** Core dùng interface (`IInputProvider`, `ISaveStorage`, `ISpawnStrategy`), tiêm qua constructor, không Singleton.
-- **Kiểm thử:** 38 test xUnit; test `Core_DoesNotReference...` kiểm chứng Core không phụ thuộc đồ hoạ/Engine.
-
-## Việc nhóm CẦN tự làm (không thể thay thế bằng mã sinh sẵn)
-
-1. **Git:** tạo repo, commit theo nhánh `feat/core`, `feat/ui`, `feat/save`, … (≥ 10 commit cho 1 thành viên, chia đều nếu 2 người). `git log/blame` sẽ được dùng khi chấm.
-2. **Vẽ UML** từ các tệp `.puml` trong `docs/` (PlantUML / draw.io) rồi xuất PNG/SVG cho báo cáo; đối chiếu lại với mã sau khi sửa.
-3. **Điền cột Minh chứng** (trang báo cáo ↔ tệp `.cs`) trong `docs/Checklist_AB.md`.
-4. **Playtest thật** theo `docs/PlaytestMatrix.md`, ghi bug và xác nhận sửa.
-5. **Slide + Video demo + bản build (.exe)** và kiểm tra clean-room (`dotnet publish -c Release -r win-x64 --self-contained`).
-6. Hiểu rõ từng lớp để **vấn đáp chéo** và **mở rộng trực tiếp** (ví dụ thêm một loại ô mới — xem `TileFactory.Register`).
-
-## Nội dung hoàn thiện
-- 6 màn (Classic ×3, Arcade, Zen, Item), 5 bài nhạc beatmap (`Assets/songs`), nhạc đệm theo bài (hợp âm chọn từ giai điệu của bài, đổi theo ô nhịp bạn chơi) + SFX, bật/tắt trong Cài đặt.
-- 79 test xUnit, ma trận `docs/TestMatrix.md`; build sạch: `scripts/build.ps1` (Windows) / `scripts/build.sh` (chỉ test).
-- Tài liệu: `GDD`, `UML_Class`, `StateMachine`, `Sequence_Tap`, `Package`, `BugLog`, `LiveOCP_Guide`, `Checklist_AB`, `PlaytestMatrix`, `GitPlan`, `SlideVideoOutline`.
-- **Lưu ý:** mã chưa được biên dịch ở nơi tạo ra; hãy chạy `dotnet build`/`dotnet test` đầu tiên. Âm thanh được trộn bằng phần mềm và phát qua waveOut (winmm) trên một luồng nền riêng; lỗi âm thanh (nếu có) ghi vào `%TEMP%\pianotiles_audio.log`.
