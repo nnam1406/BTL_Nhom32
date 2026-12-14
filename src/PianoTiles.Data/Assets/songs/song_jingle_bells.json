@@ -1,0 +1,9 @@
+{
+  "songId": "jingle_bells",
+  "name": "Jingle Bells (điệp khúc)",
+  "bpm": 130,
+  "notes": [4, 4, 4, 4, 4, 4, 4, 7, 0, 2, 4, 5, 5, 5, 5, 5, 4, 4, 4, 4, 2, 2, 4, 2, 7],
+  "lanes": [3, 2, 1, 1, 3, 2, 2, 3, 0, 1, 0, 3, 1, 1, 2, 1, 2, 0, 0, 3, 2, 1, 0, 2, 3],
+  "beats": [1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2],
+  "chords": ["C", null, null, null, null, null, null, null, null, null, null, "F", null, null, null, null, "C", null, null, "D", null, null, null, "G", null]
+}

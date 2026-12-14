@@ -1,0 +1,16 @@
+{
+  "levelId": "LV06",
+  "name": "Classic Item · Happy Birthday",
+  "mode": "Classic",
+  "songId": "happy_birthday",
+  "totalTiles": 50,
+  "baseSpeed": 3.5,
+  "speedStep": 0.05,
+  "maxSpeed": 8.0,
+  "comboStep": 10,
+  "goldenChance": 0.1,
+  "slowChance": 0.1,
+  "shieldChance": 0.08,
+  "slowSeconds": 3.0,
+  "slowFactor": 0.5
+}

@@ -1,0 +1,9 @@
+{
+  "songId": "mary_lamb",
+  "name": "Mary Had a Little Lamb",
+  "bpm": 108,
+  "notes": [4, 2, 0, 2, 4, 4, 4, 2, 2, 2, 4, 7, 7, 4, 2, 0, 2, 4, 4, 4, 4, 2, 2, 4, 2, 0],
+  "lanes": [1, 3, 3, 2, 3, 0, 0, 1, 2, 1, 2, 0, 1, 0, 2, 1, 3, 1, 1, 2, 2, 3, 0, 2, 2, 1],
+  "beats": [1, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4],
+  "chords": ["C", null, null, null, null, null, null, "G", null, null, "C", null, null, null, null, null, null, null, null, null, null, "G", null, null, null, "C"]
+}

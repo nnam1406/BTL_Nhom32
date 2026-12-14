@@ -1,0 +1,14 @@
+{
+  "levelId": "LV02",
+  "name": "Classic Normal · Ode to Joy",
+  "mode": "Classic",
+  "songId": "ode_to_joy",
+  "totalTiles": 60,
+  "baseSpeed": 3.0,
+  "speedStep": 0.05,
+  "maxSpeed": 7.0,
+  "comboStep": 10,
+  "goldenChance": 0.05,
+  "slowChance": 0.0,
+  "shieldChance": 0.04
+}

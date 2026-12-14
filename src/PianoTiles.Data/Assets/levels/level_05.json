@@ -1,0 +1,15 @@
+{
+  "levelId": "LV05",
+  "name": "Zen 30 giây · Mary Had a Lamb",
+  "mode": "Zen",
+  "songId": "mary_lamb",
+  "totalTiles": 0,
+  "timeLimitSeconds": 30.0,
+  "baseSpeed": 4.0,
+  "speedStep": 0.03,
+  "maxSpeed": 8.0,
+  "comboStep": 10,
+  "goldenChance": 0.1,
+  "slowChance": 0.0,
+  "shieldChance": 0.0
+}

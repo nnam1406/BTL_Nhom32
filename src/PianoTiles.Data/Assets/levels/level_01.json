@@ -1,0 +1,14 @@
+{
+  "levelId": "LV01",
+  "name": "Classic Easy · Twinkle",
+  "mode": "Classic",
+  "songId": "twinkle",
+  "totalTiles": 42,
+  "baseSpeed": 2.5,
+  "speedStep": 0.04,
+  "maxSpeed": 6.0,
+  "comboStep": 10,
+  "goldenChance": 0.0,
+  "slowChance": 0.0,
+  "shieldChance": 0.0
+}

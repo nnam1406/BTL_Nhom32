@@ -1,0 +1,14 @@
+{
+  "levelId": "LV03",
+  "name": "Classic Hard · Jingle Bells",
+  "mode": "Classic",
+  "songId": "jingle_bells",
+  "totalTiles": 100,
+  "baseSpeed": 4.0,
+  "speedStep": 0.06,
+  "maxSpeed": 9.0,
+  "comboStep": 8,
+  "goldenChance": 0.08,
+  "slowChance": 0.05,
+  "shieldChance": 0.03
+}

@@ -1,0 +1,13 @@
+{
+  "levelId": "LV04",
+  "name": "Arcade (vô hạn, ngẫu nhiên)",
+  "mode": "Arcade",
+  "totalTiles": 0,
+  "baseSpeed": 3.0,
+  "speedStep": 0.04,
+  "maxSpeed": 10.0,
+  "comboStep": 10,
+  "goldenChance": 0.08,
+  "slowChance": 0.06,
+  "shieldChance": 0.04
+}

@@ -1,0 +1,12 @@
+{
+  "playerName": "Player",
+  "soundEnabled": true,
+  "musicEnabled": true,
+  "volume": 0.6,
+  "laneKeys": [ "D", "F", "J", "K" ],
+  "pauseKey": "Escape",
+  "levelsDirectory": "Assets/levels",
+  "songsDirectory": "Assets/songs",
+  "savesDirectory": "saves",
+  "highScorePath": "highscore.json"
+}
