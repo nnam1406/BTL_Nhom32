@@ -1,5 +1,7 @@
+using PianoTiles.App.Views;
 using PianoTiles.Core.Entities;
 using PianoTiles.Core.Exceptions;
+using PianoTiles.Core.Persistence;
 
 namespace PianoTiles.App.Scenes;
 
@@ -17,9 +19,9 @@ internal sealed class LevelSelectScene : SceneBase
             foreach (LevelConfig level in Services.Levels.LoadAll())
             {
                 LevelConfig captured = level;
-                GameButton button = UiFactory.CreateButton($"{captured.Name}", (_, _) => Play(captured));
-                button.Width = 360; // tên màn có kèm tên bài nhạc nên dài hơn nút mặc định
-                column.AddCentered(button);
+                var card = new LevelCard(captured, BestScore(captured.LevelId));
+                card.Click += (_, _) => Play(captured);
+                column.AddCentered(card);
             }
         }
         catch (InvalidLevelDataException ex)
@@ -40,6 +42,20 @@ internal sealed class LevelSelectScene : SceneBase
 
         Controls.Add(column);
         KeepCentered(column);
+    }
+
+    /// <summary>Kỷ lục của màn; bảng điểm hỏng hoặc chưa có thì không hiện (null), không chặn việc chọn màn.</summary>
+    private int? BestScore(string levelId)
+    {
+        try
+        {
+            IReadOnlyList<HighScoreEntry> top = Services.HighScores.GetTop(levelId);
+            return top.Count > 0 ? top.Max(entry => entry.Score) : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SaveCorruptedException or System.Text.Json.JsonException)
+        {
+            return null;
+        }
     }
 
     private void Play(LevelConfig level)

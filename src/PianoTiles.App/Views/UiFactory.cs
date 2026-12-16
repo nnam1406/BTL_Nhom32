@@ -1,11 +1,22 @@
+using System.Drawing.Drawing2D;
+
 namespace PianoTiles.App;
 
-/// <summary>Nút không nhận focus: phím Space/Enter không vô tình bấm nút khi đang chơi.</summary>
+/// <summary>
+/// Nút không nhận focus (phím Space/Enter không vô tình bấm nút khi đang chơi), phẳng, bo góc, tự vẽ:
+/// sáng lên khi rê chuột, tối đi khi nhấn. Màu nền lấy từ <see cref="Control.BackColor"/> nên các nơi tạo nút
+/// (UiFactory.CreateButton với màu riêng) không phải đổi gì.
+/// </summary>
 internal sealed class GameButton : Button
 {
+    private const float CornerRadius = 10f;
+    private bool _hover;
+    private bool _pressed;
+
     public GameButton()
     {
         SetStyle(ControlStyles.Selectable, false);
+        SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer, true);
         TabStop = false;
         FlatStyle = FlatStyle.Flat;
         FlatAppearance.BorderSize = 0;
@@ -15,6 +26,65 @@ internal sealed class GameButton : Button
         Size = new Size(240, 44);
         Cursor = Cursors.Hand;
         Margin = new Padding(0, 6, 0, 6);
+    }
+
+    protected override void OnMouseEnter(EventArgs e)
+    {
+        _hover = true;
+        Invalidate();
+        base.OnMouseEnter(e);
+    }
+
+    protected override void OnMouseLeave(EventArgs e)
+    {
+        _hover = false;
+        _pressed = false;
+        Invalidate();
+        base.OnMouseLeave(e);
+    }
+
+    protected override void OnMouseDown(MouseEventArgs mevent)
+    {
+        if (mevent.Button == MouseButtons.Left)
+        {
+            _pressed = true;
+            Invalidate();
+        }
+
+        base.OnMouseDown(mevent);
+    }
+
+    protected override void OnMouseUp(MouseEventArgs mevent)
+    {
+        _pressed = false;
+        Invalidate();
+        base.OnMouseUp(mevent);
+    }
+
+    protected override void OnPaint(PaintEventArgs pevent)
+    {
+        Graphics g = pevent.Graphics;
+        g.SmoothingMode = SmoothingMode.AntiAlias;
+        g.Clear(Theme.SurfaceBehind(this));
+
+        Color fill = !Enabled ? Theme.Darken(BackColor, 0.35f)
+            : _pressed ? Theme.Darken(BackColor, 0.15f)
+            : _hover ? Theme.Lighten(BackColor, 0.12f)
+            : BackColor;
+
+        using (GraphicsPath path = Theme.RoundedRect(new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f), CornerRadius))
+        using (var brush = new SolidBrush(fill))
+        {
+            g.FillPath(brush, path);
+        }
+
+        TextRenderer.DrawText(
+            g,
+            Text,
+            Font,
+            ClientRectangle,
+            Enabled ? ForeColor : Theme.Muted,
+            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
     }
 }
 

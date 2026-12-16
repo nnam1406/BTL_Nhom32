@@ -9,7 +9,7 @@ internal sealed class FrmMain : Form
 
     public FrmMain(AppServices services)
     {
-        Text = "Piano Tiles — MI4090 OOP";
+        Text = "Piano Tiles";
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;

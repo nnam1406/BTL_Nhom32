@@ -1,3 +1,4 @@
+using PianoTiles.App.Views;
 using PianoTiles.Core.Exceptions;
 
 namespace PianoTiles.App.Scenes;
@@ -10,8 +11,8 @@ internal sealed class MainMenuScene : SceneBase
     public MainMenuScene(AppServices services, SceneManager scenes) : base(services, scenes)
     {
         TableLayoutPanel column = UiFactory.CreateColumn();
+        column.AddCentered(new TilesLogo());
         column.AddCentered(UiFactory.CreateLabel("PIANO TILES", 30f, FontStyle.Bold, Theme.Accent));
-        column.AddCentered(UiFactory.CreateLabel("MI4090 · Lập trình hướng đối tượng", 10f, FontStyle.Italic, Theme.Muted));
         column.AddCentered(new Label { AutoSize = false, Height = 28, Width = 10 });
         column.AddCentered(UiFactory.CreateButton("Chơi mới", (_, _) => Scenes.Show(new LevelSelectScene(Services, Scenes))));
         column.AddCentered(UiFactory.CreateButton("Tiếp tục (Tải slot 1)", (_, _) => ContinueGame()));
