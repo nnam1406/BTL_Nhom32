@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>PianoTiles.App</RootNamespace>
+    <AssemblyName>PianoTiles</AssemblyName>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PianoTiles.Core\PianoTiles.Core.csproj" />
+    <ProjectReference Include="..\PianoTiles.Data\PianoTiles.Data.csproj" />
+  </ItemGroup>
+
+  <!-- Sao chép config + level JSON (nằm trong PianoTiles.Data/Assets) cạnh tệp .exe -->
+  <ItemGroup>
+    <None Include="..\PianoTiles.Data\Assets\**\*.json"
+          Link="Assets\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
