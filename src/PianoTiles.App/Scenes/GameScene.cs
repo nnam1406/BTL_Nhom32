@@ -52,13 +52,14 @@ internal sealed class GameScene : SceneBase
 
         _overlay = UiFactory.CreateColumn();
         _overlay.BackColor = Theme.Panel;
-        _overlay.Padding = new Padding(24);
+        _overlay.Padding = new Padding(Theme.Px(24));
         _title = UiFactory.CreateLabel(string.Empty, 22f, FontStyle.Bold, Theme.Gold);
         _info = new Label
         {
             AutoSize = false,
-            Width = 280,
-            Height = 120,
+            Width = Theme.Px(300),
+            Height = Theme.Px(150),
+            Font = Theme.MakeFont(11f),
             ForeColor = Theme.Text,
             TextAlign = ContentAlignment.TopCenter
         };
@@ -116,6 +117,9 @@ internal sealed class GameScene : SceneBase
         _timer.Stop();
         Services.Audio.StopMusic();
     }
+
+    /// <summary>Bàn chơi phủ kín scene nên không cần ảnh nền menu.</summary>
+    protected override bool ShowsBackdrop => false;
 
     public override void HandleKeyDown(KeyEventArgs e)
     {
@@ -296,7 +300,7 @@ internal sealed class GameScene : SceneBase
         {
             case GameState.Menu:
                 _title.Text = "SẴN SÀNG";
-                _info.Text = $"{_level.Name}\nChạm ô đen đúng thứ tự từ dưới lên.\nPhím: {string.Join(" ", Services.Config.LaneKeys)} hoặc click chuột.\nÔ xanh dương CHẬM · ô xanh lá KHIÊN (đỡ 1 lần chạm sai).";
+                _info.Text = $"{_level.Name}\nNgười chơi: {Services.Config.PlayerName}\nChạm ô sáng đúng thứ tự từ dưới lên.\nPhím: {string.Join(" ", Services.Config.LaneKeys)} hoặc click chuột.\nÔ xanh dương CHẬM · ô xanh lá KHIÊN (đỡ 1 lần chạm sai).";
                 break;
             case GameState.Paused:
                 _title.Text = "TẠM DỪNG";

@@ -11,15 +11,15 @@ internal sealed class LevelSelectScene : SceneBase
     public LevelSelectScene(AppServices services, SceneManager scenes) : base(services, scenes)
     {
         TableLayoutPanel column = UiFactory.CreateColumn();
-        column.AddCentered(UiFactory.CreateLabel("CHỌN MÀN CHƠI", 20f, FontStyle.Bold, Theme.Accent));
-        column.AddCentered(new Label { AutoSize = false, Height = 12, Width = 10 });
+        column.AddCentered(new GradientTitle("CHỌN MÀN CHƠI", 22f, Theme.Accent, Theme.TitleEnd));
+        column.AddCentered(UiFactory.CreateSpacer(14f));
 
         try
         {
             foreach (LevelConfig level in Services.Levels.LoadAll())
             {
                 LevelConfig captured = level;
-                var card = new LevelCard(captured, BestScore(captured.LevelId));
+                var card = new LevelCard(captured, BestScoreOf(Services, captured.LevelId));
                 card.Click += (_, _) => Play(captured);
                 column.AddCentered(card);
             }
@@ -31,25 +31,27 @@ internal sealed class LevelSelectScene : SceneBase
             {
                 Text = ex.Message,
                 AutoSize = false,
-                Width = 340,
-                Height = 90,
+                Width = Theme.Px(340),
+                Height = Theme.Px(90),
+                BackColor = Color.Transparent,
                 ForeColor = Theme.Muted,
                 TextAlign = ContentAlignment.TopCenter
             });
         }
 
-        column.AddCentered(UiFactory.CreateButton("Quay lại", (_, _) => Scenes.Show(new MainMenuScene(Services, Scenes)), Theme.Panel));
+        column.AddCentered(UiFactory.CreateSpacer(8f));
+        column.AddCentered(UiFactory.CreateSecondaryButton("Quay lại", (_, _) => Scenes.Show(new MainMenuScene(Services, Scenes))));
 
         Controls.Add(column);
         KeepCentered(column);
     }
 
     /// <summary>Kỷ lục của màn; bảng điểm hỏng hoặc chưa có thì không hiện (null), không chặn việc chọn màn.</summary>
-    private int? BestScore(string levelId)
+    internal static int? BestScoreOf(AppServices services, string levelId)
     {
         try
         {
-            IReadOnlyList<HighScoreEntry> top = Services.HighScores.GetTop(levelId);
+            IReadOnlyList<HighScoreEntry> top = services.HighScores.GetTop(levelId);
             return top.Count > 0 ? top.Max(entry => entry.Score) : null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SaveCorruptedException or System.Text.Json.JsonException)
@@ -58,15 +60,6 @@ internal sealed class LevelSelectScene : SceneBase
         }
     }
 
-    private void Play(LevelConfig level)
-    {
-        try
-        {
-            Scenes.Show(new GameScene(Services, Scenes, level, null));
-        }
-        catch (InvalidSongDataException ex)
-        {
-            MessageBox.Show($"Không nạp được bài nhạc của màn này:\n{ex.Message}", "Lỗi dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        }
-    }
+    /// <summary>Chọn màn → bước nhập tên → vào ván (lỗi bài nhạc được báo ở bước nhập tên).</summary>
+    private void Play(LevelConfig level) => Scenes.Show(new NameEntryScene(Services, Scenes, level));
 }
