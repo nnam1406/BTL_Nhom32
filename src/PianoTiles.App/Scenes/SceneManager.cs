@@ -1,6 +1,6 @@
 namespace PianoTiles.App.Scenes;
 
-/// <summary>Quản lý chuyển màn hình: mỗi UC/Level ↔ một Scene (xem docs/GDD.md, bảng ánh xạ).</summary>
+/// <summary>Quản lý chuyển màn hình: mỗi UC/Level ↔ một Scene .</summary>
 internal sealed class SceneManager
 {
     private readonly Control _host;
