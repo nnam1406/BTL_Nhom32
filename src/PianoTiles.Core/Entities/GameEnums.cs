@@ -1,6 +1,6 @@
 namespace PianoTiles.Core.Entities;
 
-/// <summary>Vòng đời của một ván chơi (State Machine, xem docs/StateMachine.puml).</summary>
+/// <summary>Vòng đời của một ván chơi (State Machine).</summary>
 public enum GameState { Menu, Playing, Paused, Win, GameOver }
 
 /// <summary>Chế độ chơi: Classic (đủ N ô), Arcade (vô hạn), Zen (hết giờ).</summary>
