@@ -7,9 +7,7 @@ using Xunit;
 
 namespace PianoTiles.Core.Tests;
 
-/// <summary>
-/// Regression Test truy vết từ docs/BugLog.md (REG-xx ↔ BUG-xx) và các ca biên/đồng thời của luật chơi.
-/// </summary>
+
 public class RegressionAndEdgeTests
 {
     [Fact]
