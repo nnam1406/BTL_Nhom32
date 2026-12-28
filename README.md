@@ -3,8 +3,6 @@
 Game Piano Tiles bằng **C# / .NET 8**, giao diện **WinForms**, theo quy trình 5 bước và Checklist hai chiều A ↔ B
 của hướng dẫn *XÂY DỰNG ỨNG DỤNG LẬP TRÌNH GAME (v2026)*.
 
-> Đổi tên thư mục `PianoTiles_NhomXX_v2026` thành mã nhóm của bạn (ví dụ `PianoTiles_Nhom07_v2026`).
-
 ## Chạy game
 
 Yêu cầu: **Windows 10/11** + **.NET 8 SDK** (Visual Studio 2022 17.8+ hoặc `dotnet` CLI).
@@ -34,7 +32,7 @@ dotnet test tests/PianoTiles.Core.Tests
 | Tạm dừng / tiếp tục | `Esc` |
 | Lưu / tải | Trong màn Tạm dừng chọn **Lưu (slot 1)**; ở menu chọn **Tiếp tục** |
 
-Luật chi tiết (R1–R12: có ô Chậm, ô Khiên, bài nhạc beatmap) xem [docs/GDD.md](docs/GDD.md). Phím và các thông số có thể sửa trong
+Luật chi tiết (R1–R12: có ô Chậm, ô Khiên, bài nhạc beatmap) xem trong báo cáo. Phím và các thông số có thể sửa trong
 `src/PianoTiles.Data/Assets/config.json` và `levels/level_XX.json` (thêm màn mới = thêm một tệp `level_07.json`).
 
 ## Cấu trúc (≥ 3 tầng, khớp Package Diagram)
@@ -54,7 +52,6 @@ PianoTiles_NhomXX_v2026/
 │   ├── PianoTiles.Data/        # JSON: level, save/load, high score, config (+ Assets/)
 │   └── PianoTiles.App/         # WinForms: Scenes, BoardView, Input, Audio
 ├── tests/PianoTiles.Core.Tests/  # xUnit (unit + integration)
-├── docs/                         # GDD, UML (PlantUML), Checklist A↔B, Playtest
 ├── .gitignore
 └── README.md
 ```
